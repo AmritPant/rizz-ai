@@ -1,0 +1,21 @@
+# Secrets & credentials — never commit these
+.env
+credentials.json
+token.json
+
+# WhatsApp session (full account access) & cache
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Personal data (your wardrobe, style, moodboard)
+data/wardrobe.json
+
+# Dependencies
+node_modules/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store

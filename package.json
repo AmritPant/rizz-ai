@@ -1,0 +1,19 @@
+{
+  "name": "rizz-ai",
+  "version": "1.0.0",
+  "description": "Rizz AI: your closet + calendar, one WhatsApp message a day.",
+  "main": "daily-outfit.js",
+  "scripts": {
+    "login": "node daily-outfit.js --login",
+    "run": "node daily-outfit.js",
+    "web": "node server.js"
+  },
+  "dependencies": {
+    "@google-cloud/local-auth": "^3.0.1",
+    "dotenv": "^17.4.2",
+    "express": "^4.22.2",
+    "googleapis": "^144.0.0",
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.26.0"
+  }
+}
