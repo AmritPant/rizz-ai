@@ -179,6 +179,8 @@ app.post('/api/hunt', (req, res) => {
   );
 });
 
-app.listen(PORT, () => {
+// Bind to loopback only: the API has no auth and /api/hunt runs the claude CLI,
+// so it must not be reachable from the local network.
+app.listen(PORT, '127.0.0.1', () => {
   console.log(`Rizz AI running at http://localhost:${PORT}`);
 });

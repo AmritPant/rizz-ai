@@ -10,7 +10,7 @@
     <array>
         <string>/bin/zsh</string>
         <string>-lc</string>
-        <string>cd "$HOME/daily-outfit" &amp;&amp; mkdir -p logs &amp;&amp; node daily-outfit.js >> logs/run.log 2>&amp;1</string>
+        <string>cd "$HOME/Documents/Programming/daily-outfit" &amp;&amp; mkdir -p logs &amp;&amp; node daily-outfit.js >> logs/run.log 2>&amp;1</string>
     </array>
 
     <!-- 7:00 AM. If the Mac is asleep, launchd runs it on next wake. -->

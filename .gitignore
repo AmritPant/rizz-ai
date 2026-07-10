@@ -8,7 +8,7 @@ token.json
 .wwebjs_cache/
 
 # Personal data (your wardrobe, style, moodboard)
-data/wardrobe.json
+data/
 
 # Dependencies
 node_modules/

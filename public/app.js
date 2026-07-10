@@ -153,9 +153,9 @@ function itemFormMarkup(item = {}) {
       <div class="item-form-grid">
         <div class="field"><label>Name</label><input name="name" required value="${escapeHtml(item.name || '')}" /></div>
         <div class="field"><label>Category</label><select name="category">${categoryOptions}</select></div>
-        <div class="field"><label>Purchase date</label><input type="date" name="purchaseDate" value="${item.purchaseDate || ''}" /></div>
-        <div class="field"><label>Last worn</label><input type="date" name="lastWorn" value="${item.lastWorn || ''}" /></div>
-        <div class="field"><label>Last cleaned</label><input type="date" name="lastCleaned" value="${item.lastCleaned || ''}" /></div>
+        <div class="field"><label>Purchase date</label><input type="date" name="purchaseDate" value="${escapeHtml(item.purchaseDate || '')}" /></div>
+        <div class="field"><label>Last worn</label><input type="date" name="lastWorn" value="${escapeHtml(item.lastWorn || '')}" /></div>
+        <div class="field"><label>Last cleaned</label><input type="date" name="lastCleaned" value="${escapeHtml(item.lastCleaned || '')}" /></div>
         <div class="field"><label>Clean method</label><input name="cleanMethod" value="${escapeHtml(item.cleanMethod || '')}" placeholder="wash / dry clean" /></div>
         <div class="field"><label>Wears since clean</label><input type="number" min="0" name="wearsSinceClean" value="${item.wearsSinceClean ?? 0}" /></div>
         <div class="field"><label>Status</label><select name="status">${statusOptions}</select></div>
@@ -287,7 +287,7 @@ function itemCardMarkup(item) {
     <div class="card item-card">
       <span class="status-badge status-${item.status}">${item.status}</span>
       <div class="item-name">${escapeHtml(item.name)}</div>
-      <div class="meta">Last worn: ${item.lastWorn || '—'} · Last cleaned: ${item.lastCleaned || '—'}</div>
+      <div class="meta">Last worn: ${escapeHtml(item.lastWorn || '—')} · Last cleaned: ${escapeHtml(item.lastCleaned || '—')}</div>
       <div class="meta">Wears since clean: ${item.wearsSinceClean ?? 0}${item.cleanMethod ? ' · ' + escapeHtml(item.cleanMethod) : ''}</div>
       <div class="item-actions">
         <button class="btn-ghost btn-small" data-worn="${item.id}">Mark worn today</button>
@@ -410,7 +410,7 @@ function modalBody() {
           <p style="margin:4px 0;">${escapeHtml(s.description)}</p>
           ${s.whyItFits ? `<p style="margin:4px 0; color:var(--text-dim);">${escapeHtml(s.whyItFits)}</p>` : ''}
           <div class="price">${escapeHtml(s.estimatedPrice || '')}</div>
-          <a href="${escapeHtml(s.link)}" target="_blank" rel="noopener">View item →</a>
+          ${/^https?:\/\//i.test(s.link) ? `<a href="${escapeHtml(s.link)}" target="_blank" rel="noopener">View item →</a>` : ''}
         </div>`).join('')}</div>`;
     }
     return `
